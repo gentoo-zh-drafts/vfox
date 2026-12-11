@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "upstream tag to build, e.g. v0.85.0 (empty = every new tag)"
-        required: false
+        description: "upstream tag to build, e.g. v0.85.0"
+        required: true
 
 jobs:
   sync-mirror:
@@ -16,9 +16,9 @@ jobs:
       - name: Check tag
         env:
           TAG: ${{ inputs.tag }}
-        run: '[[ $TAG =~ ^[A-Za-z0-9._+/-]*$ ]]'
+        run: '[[ $TAG =~ ^[A-Za-z0-9._+/-]+$ ]]'
       - name: Update mirror
-        uses: projg2/golang-dist-mirror-action@v1
+        uses: gentoo-zh-drafts/golang-dist-mirror-action@f3850e5c63cfe2e2d4a5f3ba8d2f521117c201c9 # v1
         with:
           token: ${{ secrets.PUSH_TOKEN }}
-          tag-filter: ${{ inputs.tag || '*' }}
+          tag-filter: ${{ inputs.tag }}
